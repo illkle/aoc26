@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.session
+.adventofcode.session
+days/*/input.txt
+days/*/puzzle.md
+
