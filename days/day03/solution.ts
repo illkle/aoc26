@@ -7,10 +7,10 @@ const isSquare = (
   size: number,
 ) => {
   const all = [
-    m.get(toLeftY, topLeftX),
-    m.get(toLeftY + size, topLeftX),
-    m.get(toLeftY + size, topLeftX + size),
-    m.get(toLeftY, topLeftX + size),
+    m.getTwo(toLeftY, topLeftX),
+    m.getTwo(toLeftY + size, topLeftX),
+    m.getTwo(toLeftY + size, topLeftX + size),
+    m.getTwo(toLeftY, topLeftX + size),
   ];
 
   return {
@@ -65,7 +65,7 @@ export const getCoords = (
   moveB: number,
 ) =>
   getRawCoord(topLeftX, toLeftY, moveR, moveB).map((v) =>
-    m.get(v[0]!, v[1]!),
+    m.getTwo(v[0]!, v[1]!),
   ) as string[];
 
 export const checkSquare = (all: string[]) => {
