@@ -1,5 +1,5 @@
-const format = (y: number, x: number) => `${y}-${x}`;
-const deformat = (v: string) => {
+export const formatMapKey = (y: number, x: number) => `${y}-${x}`;
+export const deformatMapKey = (v: string) => {
   const [y, x] = v.split('-').map(Number);
   return { y, x } as { y: number; x: number };
 };
@@ -16,7 +16,7 @@ export class CoordMap {
       const line = lines[y]!;
 
       for (let x = 0; x < line.length; x++) {
-        this.vals[format(y, x)] = line[x]!;
+        this.vals[formatMapKey(y, x)] = line[x]!;
       }
     }
   }
@@ -29,15 +29,15 @@ export class CoordMap {
   }
 
   getTwo(y: number, x: number) {
-    return this.getRaw(format(y, x));
+    return this.getRaw(formatMapKey(y, x));
   }
 
   get({ y, x }: { y: number; x: number }) {
-    return this.getRaw(format(y, x));
+    return this.getRaw(formatMapKey(y, x));
   }
 
   set({ y, x, value }: { y: number; x: number; value: string }) {
-    return (this.vals[format(y, x)] = value);
+    return (this.vals[formatMapKey(y, x)] = value);
   }
 
   getRaw(key: string) {
@@ -48,11 +48,11 @@ export class CoordMap {
   }
 
   getAllCoords() {
-    return Object.keys(this.vals).map(deformat);
+    return Object.keys(this.vals).map(deformatMapKey);
   }
 
   print() {
-    const allVals = Object.keys(this.vals).map(deformat);
+    const allVals = Object.keys(this.vals).map(deformatMapKey);
 
     let minX = Infinity;
     let maxX = -Infinity;
