@@ -1,6 +1,6 @@
 advent of code 2026. ts.
 
-harness vibecoded, solutions are handmade
+was mega tired by the mid december, used gpt to write code on 9(partial), 11(partial), 12(fully)
 
 ---
 
